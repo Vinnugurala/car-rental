@@ -55,3 +55,11 @@ $$;
 alter table public.vehicles enable row level security;
 alter table public.customers enable row level security;
 alter table public.bookings enable row level security;
+
+grant usage on schema public to service_role;
+grant select, insert, update, delete
+  on table public.vehicles, public.customers, public.bookings
+  to service_role;
+grant usage, select
+  on sequence public.customers_id_seq, public.bookings_id_seq
+  to service_role;
