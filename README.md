@@ -15,4 +15,11 @@
 
 The public website is served from the project root. Vercel API functions in `api/` handle bookings and owner operations using Supabase. Public availability responses omit customer contact details.
 
-For local development, set the same environment variables and run `npm start`.
+## Local development
+
+1. Run `npm install`, then `npm start`.
+2. Open `http://localhost:4173`.
+3. The local server uses `thapallem-drive.db` and does not need Supabase environment variables. The database is ignored by Git.
+4. The local demo owner login is `owner@thapallemdrive.demo` / `demo-access-2026`.
+
+Local SQLite data and demo credentials are for development only. Vercel uses Supabase and the environment variables above.

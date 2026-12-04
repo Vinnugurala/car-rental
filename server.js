@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const api = require('./lib/api-handler');
+const api = require('./lib/local-api-handler');
 
 const root = __dirname;
 const mime = {
