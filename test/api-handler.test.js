@@ -43,6 +43,23 @@ test('health endpoint returns an explicit JSON setup error when Supabase is not 
   });
 });
 
+test('health endpoint rejects a Supabase dashboard URL before making a database request', async () => {
+  const previousUrl = process.env.SUPABASE_URL;
+  const previousKey = process.env.SUPABASE_SECRET_KEY;
+  process.env.SUPABASE_URL = 'https://supabase.com/dashboard/project/example';
+  process.env.SUPABASE_SECRET_KEY = 'test-secret-not-used';
+  try {
+    const response = await request('GET', '/api/health');
+    assert.equal(response.statusCode, 503);
+    assert.match(response.json.error, /Project URL only/);
+  } finally {
+    if (previousUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = previousUrl;
+    if (previousKey === undefined) delete process.env.SUPABASE_SECRET_KEY;
+    else process.env.SUPABASE_SECRET_KEY = previousKey;
+  }
+});
+
 test('unknown API paths return JSON 404 responses', async () => {
   const response = await request('GET', '/api/not-a-route');
   assert.equal(response.statusCode, 404);
